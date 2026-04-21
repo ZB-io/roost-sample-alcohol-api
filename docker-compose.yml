@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      JWT_SECRET: "change-me-dev-secret-at-least-32-bytes-long"
+      STRIPE_KEY: "sk_test_dummy"
+      PAYPAL_CLIENT: "dummy"
+      PAYPAL_SECRET: "dummy"
+      DATABASE_URL: "postgres://postgres:postgres@postgres:5432/alcohol?sslmode=disable"
+      REDIS_URL: "redis:6379"
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: alcohol
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

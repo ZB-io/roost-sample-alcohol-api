@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package roost.sample.order.v1;
+
+option go_package = "github.com/ZB-io/roost-sample-alcohol-api/proto/orderpb";
+
+// OrderService is the gRPC surface — not generated or wired in this
+// sample. Present so BlackBoxAnalyzer can discover a non-HTTP exposure.
+service OrderService {
+  rpc Place(PlaceRequest) returns (Order);
+  rpc Get(GetRequest) returns (Order);
+  rpc Cancel(CancelRequest) returns (CancelResponse);
+}
+
+message PlaceRequest {
+  string sku = 1;
+  int64 amount_cents = 2;
+  string currency = 3;
+  string card_token = 4;
+  string idempotency_key = 5;
+  string category = 6;
+  string zip_code = 7;
+}
+
+message GetRequest {
+  string id = 1;
+}
+
+message CancelRequest {
+  string id = 1;
+}
+
+message CancelResponse {
+  string id = 1;
+  string status = 2;
+}
+
+message Order {
+  string id = 1;
+  string user_id = 2;
+  string status = 3;
+  int64 amount_cents = 4;
+  string currency = 5;
+  string sku = 6;
+  string zip_code = 7;
+  string category = 8;
+}
